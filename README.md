@@ -29,6 +29,24 @@ open http://localhost:8000/docs
 
 ---
 
+## Deploy on Railway (free tier)
+
+1. Go to [railway.app](https://railway.app) and sign in with GitHub.
+2. **New Project** → **Deploy from GitHub repo** → select `gourav12345-modi/zamara-fee-audit-engine`.
+3. Railway auto-detects Python from `requirements.txt` and uses `railway.toml` + `start.sh`.
+4. After deploy, open **Settings → Networking → Generate Domain** to get a public URL.
+5. Visit `https://<your-app>.up.railway.app/docs` for the API.
+
+The start script seeds the database on each deploy (SQLite is ephemeral on Railway).
+
+**Quick test after deploy:**
+```bash
+curl -X POST https://<your-app>.up.railway.app/api/v1/audit/run
+curl https://<your-app>.up.railway.app/api/v1/audit/report
+```
+
+---
+
 ## Architecture
 
 ```
